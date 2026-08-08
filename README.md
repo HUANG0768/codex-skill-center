@@ -2,21 +2,14 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-A local, privacy-conscious dashboard for browsing and safely managing installed Codex Skills.
-
-Codex Skill Center inventories Skills from standard Codex locations, groups them by installation type, displays bilingual descriptions and observable 30-day usage, and provides guarded management actions for removable Skills and plugins.
+A local Codex Skill management dashboard that helps you quickly understand and safely manage every installed Skill.
 
 ## Features
 
-- Apple-inspired responsive dashboard with light and dark modes
-- Installation-based categories with counts
-- Chinese and English descriptions; Skill names remain unchanged
-- Observable 30-day usage based on explicit `$skill` references and identifiable `SKILL.md` reads
-- Recoverable removal for standalone personal Skills
-- Proper plugin uninstall through the Codex CLI
-- Protection for system, bundled, and OpenAI-curated Skills
-- GitHub links only when a Skill explicitly provides a reliable repository URL
-- No conversation text embedded in generated dashboards
+- Organize Skills by installation type, clearly separating personal, plugin-provided, and official capabilities
+- Show bilingual descriptions, category counts, and observable 30-day usage
+- Safely remove personal Skills and properly uninstall their parent plugins
+- Protect system and official capabilities, with reliable GitHub links when available
 
 ## Privacy
 
