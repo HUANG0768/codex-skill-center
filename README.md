@@ -1,5 +1,7 @@
 # Codex Skill Center
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 A local, privacy-conscious dashboard for browsing and safely managing installed Codex Skills.
 
 Codex Skill Center inventories Skills from standard Codex locations, groups them by installation type, displays bilingual descriptions and observable 30-day usage, and provides guarded management actions for removable Skills and plugins.
@@ -77,15 +79,6 @@ python3 plugins/skill-center/skills/skill-center/scripts/build_dashboard.py --da
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for validation and pull-request guidance.
-
-## 中文说明
-
-Skill Center 是一个本地运行的 Codex Skill 看板，可按安装类型查看 Skill、显示近 30 天可观测调用次数，并安全管理个人 Skill 和插件。
-
-- 个人独立 Skill 会移入可恢复的回收站。
-- 插件提供的 Skill 会通过 Codex CLI 卸载所属插件。
-- 系统、官方内置和官方精选 Skill 默认受保护。
-- 统计过程会读取本地会话记录，但生成结果不包含对话正文。
 
 ## License
 
