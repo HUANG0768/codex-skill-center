@@ -1,0 +1,29 @@
+{
+  "name": "skill-center",
+  "version": "0.1.0",
+  "description": "Browse and safely manage installed Codex skills in a local dashboard.",
+  "author": {
+    "name": "HUANG0768",
+    "url": "https://github.com/HUANG0768"
+  },
+  "homepage": "https://github.com/HUANG0768/codex-skill-center",
+  "repository": "https://github.com/HUANG0768/codex-skill-center",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Skill Center",
+    "shortDescription": "Browse and safely manage installed skills.",
+    "longDescription": "Skill Center builds an interactive local dashboard of installed Codex skills, groups them by installation type, estimates observable usage from local history, protects official skills, and supports recoverable removal of personal skills or proper plugin uninstall.",
+    "developerName": "HUANG0768",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive Skill dashboard",
+      "Observable usage estimates",
+      "Source detection",
+      "Category filtering",
+      "Protected Skill removal",
+      "Plugin uninstall controls",
+      "Markdown and JSON export"
+    ],
+    "defaultPrompt": "Use $skill-center to open my local Skill Center dashboard with 30-day observable usage."
+  }
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Skill Center</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --surface: rgba(255,255,255,.72);
+      --surface-solid: #fff;
+      --text: #1d1d1f;
+      --secondary: #6e6e73;
+      --tertiary: #86868b;
+      --separator: rgba(60,60,67,.12);
+      --blue: #0071e3;
+      --blue-soft: rgba(0,113,227,.1);
+      --red: #ff3b30;
+      --shadow: 0 1px 2px rgba(0,0,0,.03), 0 10px 30px rgba(0,0,0,.055);
+      font: 100%/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box }
+    html { background: var(--bg) }
+    body { margin: 0; color: var(--text); background: radial-gradient(circle at 50% -20%,rgba(0,113,227,.08),transparent 36rem),var(--bg); min-height:100vh }
+    button,input { font: inherit }
+    .chrome { position:sticky; top:0; z-index:10; background:rgba(245,245,247,.72); backdrop-filter:saturate(180%) blur(24px); -webkit-backdrop-filter:saturate(180%) blur(24px) }
+    .chrome::after { content:""; position:absolute; left:0; right:0; bottom:-16px; height:16px; pointer-events:none; background:linear-gradient(to bottom,rgba(245,245,247,.42),transparent) }
+    .header { max-width:1280px; margin:auto; padding:22px 28px 14px; display:flex; align-items:center; gap:24px }
+    .identity { min-width:max-content }
+    h1 { margin:0; font-size:clamp(1.65rem,3vw,2.15rem); line-height:1.06; letter-spacing:-.035em; font-weight:700 }
+    .summary { margin-top:5px; color:var(--secondary); font-size:.82rem; letter-spacing:.005em }
+    .header-actions { margin-left:auto; display:flex; align-items:center; gap:10px }
+    .language { display:flex; padding:3px; border-radius:10px; background:rgba(118,118,128,.11) }
+    .language button { border:0; border-radius:7px; padding:5px 9px; color:var(--secondary); background:transparent; cursor:pointer; font-size:.75rem; transition:background .18s ease,color .18s ease,transform .1s ease }
+    .language button:active { transform:scale(.96) }
+    .language button.active { color:var(--text); background:var(--surface-solid); box-shadow:0 1px 3px rgba(0,0,0,.1) }
+    .categories { max-width:1280px; margin:auto; padding:0 28px 14px; display:flex; gap:8px; overflow:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch }
+    .categories::-webkit-scrollbar { display:none }
+    .category { border:0; border-radius:999px; padding:7px 13px; background:rgba(118,118,128,.11); color:var(--secondary); white-space:nowrap; cursor:pointer; transition:transform .12s ease,background .18s ease,color .18s ease }
+    .category:hover { background:rgba(118,118,128,.18); color:var(--text) }
+    .category:active { transform:scale(.96) }
+    .category.active { color:#fff; background:var(--text); box-shadow:0 1px 2px rgba(0,0,0,.12) }
+    .category-count { margin-left:5px; opacity:.62; font-variant-numeric:tabular-nums }
+    main { max-width:1280px; margin:auto; padding:28px 28px 64px }
+    .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:0 2px 16px }
+    .section-title { font-size:1.15rem; font-weight:650; letter-spacing:-.018em }
+    .result-count { color:var(--secondary); font-size:.82rem }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px }
+    .card { min-height:172px; display:flex; flex-direction:column; background:var(--surface); border:1px solid rgba(255,255,255,.74); border-radius:20px; padding:20px; box-shadow:var(--shadow); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .22s ease }
+    .card:hover { transform:translateY(-3px); box-shadow:0 2px 4px rgba(0,0,0,.035),0 16px 42px rgba(0,0,0,.09); border-color:rgba(255,255,255,.95) }
+    .card:active { transform:scale(.985); transition-duration:.1s }
+    .name { font-size:1rem; line-height:1.25; letter-spacing:-.012em; font-weight:650; overflow-wrap:anywhere }
+    .description { margin:10px 0 18px; color:var(--secondary); font-size:.875rem; line-height:1.5; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
+    .usage { margin-top:auto; display:flex; align-items:baseline; gap:6px; color:var(--secondary) }
+    .usage strong { color:var(--text); font-size:1.3rem; line-height:1; letter-spacing:-.035em; font-variant-numeric:tabular-nums }
+    .usage span { font-size:.75rem }
+    .meta { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:12px }
+    .card-actions { display:flex; align-items:center; gap:6px }
+    .install-badge { display:inline-flex; align-items:center; max-width:65%; padding:5px 8px; border-radius:8px; color:var(--secondary); background:rgba(118,118,128,.1); font-size:.7rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+    .manage { border:0; border-radius:9px; padding:6px 9px; color:var(--red); background:rgba(255,59,48,.1); cursor:pointer; font-size:.72rem; transition:transform .1s ease,background .18s ease }
+    .manage:hover { background:rgba(255,59,48,.16) }.manage:active { transform:scale(.96) }.manage:disabled { color:var(--tertiary); background:rgba(118,118,128,.08); cursor:default }
+    .github { display:inline-flex; align-items:center; gap:4px; border-radius:9px; padding:6px 9px; color:var(--text); background:rgba(118,118,128,.1); text-decoration:none; font-size:.72rem; transition:transform .1s ease,background .18s ease }.github:hover { background:rgba(118,118,128,.17) }.github:active { transform:scale(.96) }
+    .usage { margin-top:14px }
+    dialog { width:min(430px,calc(100vw - 32px)); border:1px solid var(--separator); border-radius:22px; padding:0; color:var(--text); background:var(--surface-solid); box-shadow:0 28px 80px rgba(0,0,0,.28) }
+    dialog::backdrop { background:rgba(0,0,0,.25); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px) }
+    .dialog-body { padding:24px 24px 18px }.dialog-body h2 { margin:0 0 8px; font-size:1.18rem; letter-spacing:-.02em }.dialog-body p { margin:0; color:var(--secondary); font-size:.88rem; line-height:1.55 }
+    .dialog-actions { display:flex; justify-content:flex-end; gap:8px; padding:12px 16px 16px }.dialog-actions button { border:0; border-radius:10px; padding:8px 13px; cursor:pointer }.cancel { color:var(--text); background:rgba(118,118,128,.12) }.confirm { color:#fff; background:var(--red) }
+    .toast { position:fixed; z-index:30; left:50%; bottom:28px; transform:translate(-50%,20px); padding:10px 14px; border-radius:12px; color:#fff; background:rgba(29,29,31,.9); opacity:0; pointer-events:none; transition:opacity .2s ease,transform .2s ease; font-size:.82rem }.toast.show { opacity:1; transform:translate(-50%,0) }
+    .empty { grid-column:1/-1; padding:6rem 1rem; text-align:center; color:var(--secondary) }
+    .privacy { margin-top:26px; color:var(--tertiary); font-size:.72rem; text-align:center }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#000; --surface:rgba(28,28,30,.74); --surface-solid:#1c1c1e; --text:#f5f5f7; --secondary:#a1a1a6; --tertiary:#8e8e93; --separator:rgba(84,84,88,.6); --blue:#2997ff; --blue-soft:rgba(41,151,255,.16); --shadow:0 1px 2px rgba(0,0,0,.2),0 12px 36px rgba(0,0,0,.32) }
+      body { background:radial-gradient(circle at 50% -20%,rgba(41,151,255,.15),transparent 34rem),var(--bg) }
+      .chrome { background:rgba(0,0,0,.7) }
+      .chrome::after { background:linear-gradient(to bottom,rgba(0,0,0,.4),transparent) }
+      .card { border-color:rgba(255,255,255,.08) }
+      .card:hover { border-color:rgba(255,255,255,.15); box-shadow:0 2px 4px rgba(0,0,0,.2),0 18px 48px rgba(0,0,0,.45) }
+      .category.active { background:#f5f5f7; color:#1d1d1f }
+    }
+    @media (max-width:680px) {
+      .header { align-items:flex-start; flex-direction:column; gap:15px; padding:20px 18px 12px }
+      .header-actions { margin:0; width:100%; flex-wrap:wrap }
+      .categories { padding:0 18px 12px }
+      main { padding:22px 18px 48px }
+      .grid { grid-template-columns:1fr }
+      .card { min-height:158px }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important } .card:hover,.card:active,.category:active { transform:none } }
+    @media (prefers-reduced-transparency:reduce) { .chrome,.card { backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--surface-solid) } }
+    @media (prefers-contrast:more) { .card,.search { border-color:var(--secondary) } }
+  </style>
+</head>
+<body>
+  <div class="chrome">
+    <header class="header">
+      <div class="identity"><h1>Skill Center</h1><div class="summary" id="summary"></div></div>
+      <div class="header-actions"><div class="language"><button id="langZh" class="active">中文</button><button id="langEn">EN</button></div></div>
+    </header>
+    <nav class="categories" id="categories" aria-label="Skill 分类"></nav>
+  </div>
+  <main>
+    <div class="section-head"><div class="section-title" id="sectionTitle">全部 Skills</div><div class="result-count" id="resultCount"></div></div>
+    <section class="grid" id="grid"></section>
+    <div class="privacy" id="privacy"></div>
+  </main>
+  <dialog id="confirmDialog"><div class="dialog-body"><h2 id="dialogTitle"></h2><p id="dialogText"></p></div><div class="dialog-actions"><button class="cancel" id="cancelRemove"></button><button class="confirm" id="confirmRemove"></button></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    const DATA=__SKILL_CENTER_DATA__;
+    const state={category:'all',language:'zh',pending:null};
+    const $=id=>document.getElementById(id);
+    const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const categoryOrder=['all','personal_skill','personal_plugin','third_party_plugin','curated_plugin','official','system'];
+    const categories=categoryOrder.filter(category=>category==='all'||DATA.skills.some(skill=>skill.install_type===category));
+    const installLabels={all:['全部','All'],personal_skill:['个人 Skill','Personal Skills'],personal_plugin:['个人插件','Personal Plugins'],third_party_plugin:['第三方插件','Third-party Plugins'],curated_plugin:['官方精选插件','Curated Plugins'],official:['官方内置','Official Built-ins'],system:['系统 Skill','System Skills']};
+    const text=(zh,en)=>state.language==='zh'?zh:en;
+    const categoryLabel=category=>(installLabels[category]||[category,category])[state.language==='zh'?0:1];
+    function renderCategories(){
+      $('categories').innerHTML='';
+      categories.forEach(category=>{
+        const button=document.createElement('button');
+        button.className='category'+(state.category===category?' active':'');
+        const count=category==='all'?DATA.skills.length:DATA.skills.filter(skill=>skill.install_type===category).length;
+        button.innerHTML=`${esc(categoryLabel(category))}<span class="category-count">${count}</span>`;
+        button.setAttribute('aria-pressed',state.category===category?'true':'false');
+        button.onclick=()=>{state.category=category;render()};
+        $('categories').appendChild(button);
+      });
+    }
+    function visibleSkills(){
+      return DATA.skills.filter(skill=>state.category==='all'||skill.install_type===state.category).sort((a,b)=>b.usage.observable-a.usage.observable||a.name.localeCompare(b.name));
+    }
+    function actionLabel(skill){
+      if(skill.management.action==='remove_skill')return text('移除','Remove');
+      if(skill.management.action==='uninstall_plugin')return text('卸载插件','Uninstall');
+      return text('受保护','Protected');
+    }
+    function beginRemove(skill){
+      if(!DATA.api_base){showToast(text('请通过 Skill Center 管理服务打开看板后再操作','Open through the Skill Center management server to manage skills'));return}
+      state.pending=skill;
+      const uninstall=skill.management.action==='uninstall_plugin';
+      $('dialogTitle').textContent=uninstall?text(`卸载 ${skill.plugin_name}？`,`Uninstall ${skill.plugin_name}?`):text(`移除 ${skill.name}？`,`Remove ${skill.name}?`);
+      $('dialogText').textContent=uninstall?text('这会通过 Codex 卸载所属插件，其中包含的所有 Skill 都会一并移除。','Codex will uninstall the parent plugin and all Skills it contains.'):text('这个 Skill 会移入可恢复的 Skill Center 回收站，不会永久删除。','This Skill will move to the recoverable Skill Center trash, not be permanently deleted.');
+      $('confirmRemove').textContent=uninstall?text('卸载插件','Uninstall Plugin'):text('移入回收站','Move to Trash'); $('cancelRemove').textContent=text('取消','Cancel'); $('confirmDialog').showModal();
+    }
+    function showToast(message){const toast=$('toast');toast.textContent=message;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),2600)}
+    async function removePending(){
+      const skill=state.pending;if(!skill)return;$('confirmRemove').disabled=true;
+      try{const response=await fetch(`${DATA.api_base}/api/remove`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:DATA.api_token,name:skill.name,path:skill.path})});const result=await response.json();if(!response.ok)throw new Error(result.error||'Operation failed');DATA.skills=DATA.skills.filter(item=>item.path!==skill.path);$('confirmDialog').close();showToast(text('操作完成','Done'));render()}
+      catch(error){showToast(error.message)}finally{$('confirmRemove').disabled=false;state.pending=null}
+    }
+    function render(){
+      renderCategories();
+      const skills=visibleSkills();
+      $('sectionTitle').textContent=state.category==='all'?text('全部 Skills','All Skills'):categoryLabel(state.category);
+      $('resultCount').textContent=text(`${skills.length} 个`,`${skills.length} skills`);
+      $('grid').innerHTML='';
+      skills.forEach(skill=>{
+        const card=document.createElement('article');
+        card.className='card';
+        const description=state.language==='zh'?skill.description_zh:skill.description;
+        const github=skill.github_url?`<a class="github" href="${esc(skill.github_url)}" target="_blank" rel="noopener noreferrer" aria-label="${text('在 GitHub 查看','View on GitHub')}">GitHub ↗</a>`:'';
+        card.innerHTML=`<div class="name">${esc(skill.name)}</div><div class="description">${esc(description)}</div><div class="meta"><span class="install-badge">${esc(categoryLabel(skill.install_type))}</span><div class="card-actions">${github}<button class="manage" ${skill.management.enabled?'':'disabled'}>${esc(actionLabel(skill))}</button></div></div><div class="usage"><strong>${skill.usage.observable}</strong><span>${text('近 30 天使用','uses in 30 days')}</span></div>`;
+        card.querySelector('.manage').onclick=event=>{event.stopPropagation();if(skill.management.enabled)beginRemove(skill)};
+        $('grid').appendChild(card);
+      });
+      if(!skills.length)$('grid').innerHTML=`<div class="empty">${text('没有匹配的 Skill','No matching skills')}</div>`;
+      $('summary').textContent=text(`${DATA.skills.length} 个已安装 Skills`,`${DATA.skills.length} installed skills`);
+      $('privacy').textContent=text(`使用次数为可观测值：明确调用 + 可识别的 SKILL.md 读取；数据更新于 ${new Date(DATA.generated_at).toLocaleString()}`,`Usage is observable: explicit calls plus identifiable SKILL.md reads. Updated ${new Date(DATA.generated_at).toLocaleString()}`);
+      $('langZh').classList.toggle('active',state.language==='zh');
+      $('langEn').classList.toggle('active',state.language==='en');
+    }
+    $('langZh').onclick=()=>{state.language='zh';render()};
+    $('langEn').onclick=()=>{state.language='en';render()};
+    $('cancelRemove').onclick=()=>{$('confirmDialog').close();state.pending=null};
+    $('confirmRemove').onclick=removePending;
+    render();
+  </script>
+</body>
+</html>

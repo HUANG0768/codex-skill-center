@@ -1,0 +1,19 @@
+{
+  "overrides": {
+    "a-share-daily-advice": "Finance & Investing",
+    "ai-signal": "Research & Intelligence",
+    "grilling": "Planning & Decisions",
+    "openai-docs": "OpenAI & Codex"
+  },
+  "keywords": {
+    "Figma & Design Systems": ["figma", "design system", "code connect", "swiftui"],
+    "UI & Motion": ["animation", "motion", "interface design", "ui polish", "prototype", "visualization"],
+    "Documents & Data": ["spreadsheet", "excel", "document", "docx", "pdf", "presentation", "slides"],
+    "Web & Browser": ["website", "web app", "browser", "hosting", "sites"],
+    "Development": ["code review", "codebase", "debug", "bug", "test-driven", "merge", "git", "module", "domain model"],
+    "Research & Intelligence": ["research", "digest", "signals", "knowledge"],
+    "Productivity & Integrations": ["notion", "meeting", "workflow", "plugin", "skill", "install", "template"],
+    "Media Creation": ["image", "video", "audio", "creative"],
+    "Planning & Decisions": ["plan", "decision", "stress-test", "wizard"]
+  }
+}

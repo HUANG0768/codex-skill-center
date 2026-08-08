@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Center"
+  short_description: "Browse skills and observable usage in a local dashboard"
+  default_prompt: "Use $skill-center to open my local Skill Center dashboard with 30-day observable usage."
